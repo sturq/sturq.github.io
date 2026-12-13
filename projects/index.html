@@ -4,98 +4,99 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Project index · sturq</title>
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#e4ded0">
 <meta name="description" content="sturq · projects on GitHub and pull requests merged upstream">
 <link rel="preload" href="/assets/fonts/Archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/editorial.css">
 <style>
-  .pj-band { background: var(--accent); }
-  .pj-band h1, .pj-band h2, .gh { margin: 0; font-size: var(--display); font-weight: 800; line-height: 1.04; letter-spacing: -.04em; }
-  .pj-top { padding-block: max(76px, 9vw) max(10px, 1vw); }
-  .pj-top p, .pj-foot { font-size: var(--reading); line-height: 1.1; }
-  .pj-top .jump { display: flex; flex-wrap: wrap; gap: .3em 1em; margin-top: .75em; }
-  .pj-band.sec { padding-block: max(6px, .6vw); }
-  .pj-body { padding-block: max(14px, 1.5vw) max(36px, 5vw); font-size: clamp(18px, 2.2vw, 36px); line-height: 1.2; overflow-wrap: anywhere; }
-  .cat + .cat { margin-top: 1.6em; }
-  .gh { margin-bottom: .3em; color: var(--blue-text); }
-  .it, .card { display: block; padding: .6em 0; border-top: 1px solid var(--blue-text); color: inherit; text-decoration: none; }
-  .it .t, .card .title { display: block; font-weight: 800; font-size: 1.15em; line-height: 1.1; letter-spacing: -.02em; text-decoration: underline; text-decoration-thickness: 1px; }
-  .it:hover .t, .card:hover .title { text-decoration: none; }
-  .it .s, .card .desc { display: block; margin-top: .25em; max-width: 46em; opacity: .85; }
-  .card .label { display: block; margin-bottom: .2em; color: var(--blue-text); font-size: .8em; }
+  .pj-title { padding-block: clamp(2rem, 6vw, 4.5rem) clamp(1rem, 2.5vw, 2rem); border-bottom: 3px solid var(--ink); }
+  .pj-title h1 { margin: .25em 0 .2em; font-weight: 900; font-size: clamp(2.8rem, 11vw, 8rem); line-height: .9; letter-spacing: -.045em; text-transform: uppercase; }
+  .pj-deck { max-width: 40rem; color: var(--muted); font-size: 1.1rem; line-height: 1.4; }
+  .pj-jump { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; margin-top: 1.2rem; font-family: var(--mono); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
+  .pj-jump a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: .25em; }
+  .pj-jump a:hover, .pj-jump a:focus-visible { color: var(--rust); }
+  .pj-sec { padding-block: clamp(1.5rem, 4vw, 3rem); }
+  .pj-sec + .pj-sec { border-top: 3px solid var(--ink); }
+  .pj-sec h2 { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25em .6em; margin: 0 0 1.25rem; font-weight: 900; font-size: clamp(1.6rem, 4vw, 2.6rem); letter-spacing: -.03em; text-transform: uppercase; }
+  .pj-sec h2 small { font-family: var(--mono); font-size: .75rem; font-weight: 400; letter-spacing: .08em; color: var(--rust); }
+  .groups { display: grid; gap: 2rem 3rem; }
+  @media (min-width: 52rem) { .groups { grid-template-columns: 1fr 1fr; align-items: start; } }
+  .group h3 { margin: 0; padding-bottom: .4rem; border-bottom: 1px solid var(--ink); font-family: var(--mono); font-size: .8rem; font-weight: 400; letter-spacing: .1em; text-transform: uppercase; color: var(--rust); }
+  .group h3 span { color: var(--muted); margin-right: .5em; }
+  .group ul, .pj-prs { margin: 0; padding: 0; list-style: none; }
+  .row, .card { display: block; padding: .8rem 0; border-bottom: 1px solid var(--line, rgba(26,25,23,.25)); color: var(--ink); text-decoration: none; }
+  .row { display: grid; grid-template-columns: 2rem 1fr; gap: .5rem; }
+  .row .no { font-family: var(--mono); font-size: .75rem; color: var(--muted); padding-top: .3em; }
+  .row .t, .card .title { display: block; font-weight: 800; font-size: 1.15rem; line-height: 1.15; letter-spacing: -.01em; }
+  .row .s, .card .desc { display: block; margin-top: .25em; max-width: 46rem; color: var(--muted); font-size: .95rem; line-height: 1.4; overflow-wrap: anywhere; }
+  .row:hover .t, .card:hover .title, .row:focus-visible .t, .card:focus-visible .title { color: var(--rust); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .15em; }
+  .row:focus-visible, .card:focus-visible { outline: 2px solid var(--rust); outline-offset: 2px; }
+  .card .label { display: block; margin-bottom: .35em; font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--rust); }
   .card .arrow { display: none; }
-  .card { padding: .9em 0 1em; }
-  .pj-foot { padding-block: 1em; }
+  .card { padding: 1rem 0 1.1rem; }
+  .card .title { overflow-wrap: anywhere; }
+  @media (min-width: 52rem) { .pj-prs { max-width: 60rem; } }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
-<header class="site-header frame">
-  <div>
-    <a class="site-mark" href="/">sturq</a>
-    <p class="site-tagline">software &amp; experiments • open source</p>
-  </div>
-  <button type="button" class="menu-toggle" popovertarget="site-menu" aria-label="Open menu"><span aria-hidden="true"></span></button>
-  <nav class="site-menu" id="site-menu" popover aria-label="Primary">
-    <button type="button" class="menu-toggle menu-close" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close menu"><span aria-hidden="true"></span></button>
-    <a href="/">Home</a>
-    <a href="/projects/" aria-current="page">Index</a>
-    <a href="https://github.com/sturq">GitHub</a>
-    <a href="https://gitlab.com/Sturq">GitLab</a>
-  </nav>
-</header>
+<header class="masthead"><div class="shell masthead-inner"><a class="wordmark" href="/">STURQ<span> / INDEPENDENT WORK</span></a><nav class="masthead-links" aria-label="Profiles"><a href="https://github.com/sturq">GitHub</a><a href="https://gitlab.com/Sturq">GitLab</a></nav></div></header>
 
-<main>
-<section class="pj-band pj-top" aria-labelledby="pj-h">
-  <div class="frame">
+<main id="main">
+<section class="pj-title" aria-labelledby="pj-h">
+  <div class="shell">
+    <p class="kicker">02 / Project archive</p>
     <h1 id="pj-h">Project index</h1>
-    <p>Tools and experiments published on GitHub, plus pull requests merged upstream.</p>
-    <p class="jump"><a href="#repo-work">Repositories</a><a href="#patches">Merged PRs</a></p>
+    <p class="pj-deck">Open-source tools and pull requests merged upstream.</p>
+    <p class="pj-jump"><a href="#repo-work">Repositories</a><a href="#patches">Merged PRs</a></p>
   </div>
 </section>
 
-<section id="repo-work">
-  <div class="pj-band sec"><div class="frame"><h2>github</h2></div></div>
-  <div class="pj-body frame">
-    <div class="cat" data-cat="android">
-      <h3 class="gh">android</h3>
-      <p class="grp">
-        <a class="it" href="https://github.com/sturq/peri" target="_blank" rel="noopener"><span class="tx"><span class="t">peri</span><span class="s">grapheneos camera fork that gives saved photos a measured iphone look.</span></span></a>
-        <a class="it" href="https://github.com/sturq/ccdcam" target="_blank" rel="noopener"><span class="tx"><span class="t">ccdcam</span><span class="s">camcorder with a hand-tuned ccd shader. analog ghosts on a glass plate.</span></span></a>
-        <a class="it" href="https://github.com/sturq/nvcam" target="_blank" rel="noopener"><span class="tx"><span class="t">nvcam</span><span class="s">camcorder night-shot look, live glsl shader on photo and video.</span></span></a>
-        <a class="it" href="https://github.com/sturq/termux-plus-plus" target="_blank" rel="noopener"><span class="tx"><span class="t">termux++</span><span class="s">termux fork without the session limit, with sticky scroll and its own icon.</span></span></a>
-        <a class="it" href="https://github.com/sturq/RunavaLauncher" target="_blank" rel="noopener"><span class="tx"><span class="t">runava</span><span class="s">runelite for android with touch controls.</span></span></a>
-      </p>
-    </div>
-    <div class="cat" data-cat="steam">
-      <h3 class="gh">steam</h3>
-      <p class="grp">
-        <a class="it" href="https://github.com/sturq/ASF-AutoIdle" target="_blank" rel="noopener"><span class="tx"><span class="t">asf-autoidle</span><span class="s">archisteamfarm plugin that idles every game on a bot in batches of 32.</span></span></a>
-        <a class="it" href="https://github.com/sturq/ASF-AutoAchievement" target="_blank" rel="noopener"><span class="tx"><span class="t">asf-autoachievement</span><span class="s">archisteamfarm plugin that unlocks every available steam achievement.</span></span></a>
-      </p>
-    </div>
-    <div class="cat" data-cat="windows">
-      <h3 class="gh">windows</h3>
-      <p class="grp">
-        <a class="it" href="https://github.com/sturq/clipilot" target="_blank" rel="noopener"><span class="tx"><span class="t">clipilot</span><span class="s">press the copilot key to summon the claude code cli. one small exe.</span></span></a>
-        <a class="it" href="https://github.com/sturq/win-glazewm" target="_blank" rel="noopener"><span class="tx"><span class="t">win-glazewm</span><span class="s">tiling-wm setup via glazewm, mirrored from the nix sway setup.</span></span></a>
-      </p>
-    </div>
-    <div class="cat" data-cat="other">
-      <h3 class="gh">other</h3>
-      <p class="grp">
-        <a class="it" href="https://github.com/sturq/nfs-most-wanted-u-ultrawide" target="_blank" rel="noopener"><span class="tx"><span class="t">nfs-mwu-ultrawide</span><span class="s">native 21:9 graphic pack for need for speed: most wanted u on cemu.</span></span></a>
-        <a class="it" href="https://github.com/sturq/date-planner-tiktok" target="_blank" rel="noopener"><span class="tx"><span class="t">date-planner</span><span class="s">1:1 clone of the viral tiktok it-guy date-planner page.</span></span></a>
-        <a class="it" href="https://github.com/sturq/sturq-palette" target="_blank" rel="noopener"><span class="tx"><span class="t">sturq-palette</span><span class="s">base + lavender primary + soft pastel accents, exported for themes.</span></span></a>
-      </p>
+<section class="pj-sec" id="repo-work" aria-labelledby="repo-h">
+  <div class="shell">
+    <h2 id="repo-h">Repositories <small>GitHub</small></h2>
+    <div class="groups">
+      <section class="group" aria-labelledby="g-android">
+        <h3 id="g-android"><span>01</span> android</h3>
+        <ul>
+        <li><a class="row" href="https://github.com/sturq/peri" target="_blank" rel="noopener"><span class="no">01</span><span class="tx"><span class="t">peri</span><span class="s">grapheneos camera fork that gives saved photos a measured iphone look.</span></span></a></li>
+        <li><a class="row" href="https://github.com/sturq/ccdcam" target="_blank" rel="noopener"><span class="no">02</span><span class="tx"><span class="t">ccdcam</span><span class="s">camcorder with a hand-tuned ccd shader. analog ghosts on a glass plate.</span></span></a></li>
+        <li><a class="row" href="https://github.com/sturq/nvcam" target="_blank" rel="noopener"><span class="no">03</span><span class="tx"><span class="t">nvcam</span><span class="s">camcorder night-shot look, live glsl shader on photo and video.</span></span></a></li>
+        <li><a class="row" href="https://github.com/sturq/termux-plus-plus" target="_blank" rel="noopener"><span class="no">04</span><span class="tx"><span class="t">termux++</span><span class="s">termux fork without the session limit, with sticky scroll and its own icon.</span></span></a></li>
+        <li><a class="row" href="https://github.com/sturq/RunavaLauncher" target="_blank" rel="noopener"><span class="no">05</span><span class="tx"><span class="t">runava</span><span class="s">runelite for android with touch controls.</span></span></a></li>
+        </ul>
+      </section>
+      <section class="group" aria-labelledby="g-steam">
+        <h3 id="g-steam"><span>02</span> steam</h3>
+        <ul>
+        <li><a class="row" href="https://github.com/sturq/ASF-AutoIdle" target="_blank" rel="noopener"><span class="no">06</span><span class="tx"><span class="t">asf-autoidle</span><span class="s">archisteamfarm plugin that idles every game on a bot in batches of 32.</span></span></a></li>
+        <li><a class="row" href="https://github.com/sturq/ASF-AutoAchievement" target="_blank" rel="noopener"><span class="no">07</span><span class="tx"><span class="t">asf-autoachievement</span><span class="s">archisteamfarm plugin that unlocks every available steam achievement.</span></span></a></li>
+        </ul>
+      </section>
+      <section class="group" aria-labelledby="g-windows">
+        <h3 id="g-windows"><span>03</span> windows</h3>
+        <ul>
+        <li><a class="row" href="https://github.com/sturq/clipilot" target="_blank" rel="noopener"><span class="no">08</span><span class="tx"><span class="t">clipilot</span><span class="s">press the copilot key to summon the claude code cli. one small exe.</span></span></a></li>
+        <li><a class="row" href="https://github.com/sturq/win-glazewm" target="_blank" rel="noopener"><span class="no">09</span><span class="tx"><span class="t">win-glazewm</span><span class="s">tiling-wm setup via glazewm, mirrored from the nix sway setup.</span></span></a></li>
+        </ul>
+      </section>
+      <section class="group" aria-labelledby="g-other">
+        <h3 id="g-other"><span>04</span> other</h3>
+        <ul>
+        <li><a class="row" href="https://github.com/sturq/nfs-most-wanted-u-ultrawide" target="_blank" rel="noopener"><span class="no">10</span><span class="tx"><span class="t">nfs-mwu-ultrawide</span><span class="s">native 21:9 graphic pack for need for speed: most wanted u on cemu.</span></span></a></li>
+        <li><a class="row" href="https://github.com/sturq/date-planner-tiktok" target="_blank" rel="noopener"><span class="no">11</span><span class="tx"><span class="t">date-planner</span><span class="s">1:1 clone of the viral tiktok it-guy date-planner page.</span></span></a></li>
+        <li><a class="row" href="https://github.com/sturq/sturq-palette" target="_blank" rel="noopener"><span class="no">12</span><span class="tx"><span class="t">sturq-palette</span><span class="s">base + lavender primary + soft pastel accents, exported for themes.</span></span></a></li>
+        </ul>
+      </section>
     </div>
   </div>
 </section>
 
-<section id="patches">
-  <div class="pj-band sec"><div class="frame"><h2>merged upstream</h2></div></div>
-  <div class="pj-body frame">
-  <div class="grp">
+<section class="pj-sec" id="patches" aria-labelledby="patch-h">
+  <div class="shell">
+    <h2 id="patch-h">merged upstream</h2>
+  <div class="grp pj-prs">
   <!-- contributions:start -->
   <a class="card reveal" href="https://github.com/gtbuchanan/claude-code-termux/pull/18" target="_blank" rel="noopener">
     <div class="label">claude-code-termux · pr #18 · merged</div>
@@ -145,9 +146,7 @@
 </section>
 </main>
 
-<footer class="pj-foot frame">
-  <a href="/">Back to sturq</a>
-</footer>
+<footer class="site-footer"><div class="shell footer-inner"><span>sturq</span><a href="/">Back to sturq</a></div></footer>
 
 </body>
 </html>

@@ -3,60 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#000000">
-  <meta name="description" content="sturq: camera apps, game patches and open-source projects.">
-  <title>sturq</title>
+  <meta name="theme-color" content="#e4ded0">
+  <meta name="description" content="sturq: open-source camera apps, game patches, and small tools.">
+  <title>sturq — Independent work</title>
   <link rel="preload" href="/assets/fonts/Archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/editorial.css">
 </head>
-<body class="home">
-  <header class="site-header frame">
-    <div>
-      <h1 class="site-mark"><a href="/" aria-current="page">sturq</a></h1>
-      <p class="site-tagline">software &amp; experiments • open source</p>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="wordmark" href="/" aria-current="page">STURQ<span> / INDEPENDENT WORK</span></a>
+      <nav class="masthead-links" aria-label="Profiles">
+        <a href="https://github.com/sturq">GitHub</a>
+        <a href="https://gitlab.com/Sturq">GitLab</a>
+      </nav>
     </div>
-    <button type="button" class="menu-toggle" popovertarget="site-menu" aria-label="Open menu"><span aria-hidden="true"></span></button>
-    <nav class="site-menu" id="site-menu" popover aria-label="Primary">
-      <button type="button" class="menu-toggle menu-close" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close menu"><span aria-hidden="true"></span></button>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
   </header>
 
-  <main>
-    <section class="cover" id="work" aria-labelledby="projects">
-      <img class="cover-image" src="/assets/img/desk.jpg" width="1920" height="1088" alt="A workbench with tangled cables, a circuit board and tools" fetchpriority="high">
-      <h2 class="cover-title frame" id="projects"><a href="/projects/">Projects</a></h2>
+  <main class="shell home-main" id="main">
+    <section class="cover" id="work" aria-labelledby="cover-title">
+      <div class="cover-copy">
+        <p class="kicker">01 / Software portfolio</p>
+        <h1 class="cover-title" id="cover-title">STURQ</h1>
+        <p class="cover-deck" id="about">Camera apps, game patches, and small tools.</p>
+        <a class="index-link" id="projects" href="/projects/">Project index <span aria-hidden="true">↗</span></a>
+      </div>
+      <figure class="print">
+        <img src="/assets/img/marble.jpg" width="1920" height="1088" alt="A marble bust in stark black and white" fetchpriority="high">
+        <figcaption><span>Fig. 01</span><span>Marble study</span></figcaption>
+      </figure>
     </section>
-
-    <section class="about editorial" id="about" aria-label="About">
-      <p class="frame">sturq builds open-source camera apps, game patches and small tools. The work ranges from recreating the look of older camcorders on Android to making existing software a little better to use.</p>
-    </section>
-
-    <figure class="photo frame photo-square">
-      <img src="/assets/img/marble.jpg" width="1920" height="1088" alt="A marble bust in stark black and white" loading="lazy" decoding="async">
-    </figure>
-
-    <figure class="photo frame photo-near-square">
-      <img src="/assets/img/rain.jpg" width="1920" height="1088" alt="Streetlights blurred behind a rain-streaked window" loading="lazy" decoding="async">
-    </figure>
-
-    <figure class="photo frame photo-wide">
-      <img src="/assets/img/hero.jpg" width="1920" height="1088" alt="Indicator lights glowing in a dark equipment rack" loading="lazy" decoding="async">
-    </figure>
   </main>
 
-  <footer class="contact editorial" id="contact">
-    <div class="contact-inner">
-      <p class="contact-tagline">software &amp; experiments • open source</p>
-      <a href="https://github.com/sturq">GitHub</a>
-    </div>
-    <p class="contact-note frame">sturq • <a href="https://gitlab.com/Sturq">GitLab</a></p>
+  <footer class="site-footer" id="contact">
+    <div class="shell footer-inner"><span>Software &amp; experiments</span><span>Open source</span></div>
   </footer>
-  <script>
-    document.getElementById('site-menu').addEventListener('click', event => {
-      if (event.target.closest('a')) event.currentTarget.hidePopover();
-    });
-  </script>
 </body>
 </html>
