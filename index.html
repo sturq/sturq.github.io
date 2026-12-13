@@ -3,57 +3,60 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#161616">
-  <meta name="description" content="sturq: camera tools, game patches and open-source projects.">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="sturq: camera apps, game patches and open-source projects.">
   <title>sturq</title>
   <link rel="preload" href="/assets/fonts/Archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/editorial.css">
 </head>
-<body>
+<body class="home">
   <header class="site-header frame">
-    <a class="site-mark" href="/" aria-current="page">sturq<span>.</span></a>
-    <nav class="site-nav" aria-label="Primary">
-      <a href="/projects/">Index</a>
-      <a href="https://github.com/sturq">GitHub</a>
-      <a href="https://gitlab.com/Sturq">GitLab</a>
+    <div>
+      <h1 class="site-mark"><a href="/" aria-current="page">sturq</a></h1>
+      <p class="site-tagline">software &amp; experiments • open source</p>
+    </div>
+    <button type="button" class="menu-toggle" popovertarget="site-menu" aria-label="Open menu"><span aria-hidden="true"></span></button>
+    <nav class="site-menu" id="site-menu" popover aria-label="Primary">
+      <button type="button" class="menu-toggle menu-close" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close menu"><span aria-hidden="true"></span></button>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
     </nav>
   </header>
 
   <main>
-    <section class="cover" aria-labelledby="cover-title">
-      <img class="cover-image" src="/assets/img/rain.jpg" width="1920" height="1088" alt="Streetlights blurred behind a rain-streaked window" fetchpriority="high">
-      <div class="cover-inner frame">
-        <p class="eyebrow">Software &amp; experiments</p>
-        <h1 id="cover-title">sturq</h1>
-        <a class="cover-link" href="#work">Selected work <span aria-hidden="true">↓</span></a>
-      </div>
+    <section class="cover" id="work" aria-labelledby="projects">
+      <img class="cover-image" src="/assets/img/desk.jpg" width="1920" height="1088" alt="A workbench with tangled cables, a circuit board and tools" fetchpriority="high">
+      <h2 class="cover-title frame" id="projects"><a href="/projects/">Projects</a></h2>
     </section>
 
-    <section id="work" class="selection frame" aria-labelledby="work-title">
-      <div>
-        <h2 class="eyebrow" id="work-title">Selected work</h2>
-        <p>Camera apps, game patches and small tools.</p>
-      </div>
-      <ul class="work-list" role="list">
-        <li><a href="https://github.com/sturq/peri">Peri</a></li>
-        <li><a href="https://github.com/sturq/ccdcam">CCDCam</a></li>
-        <li><a href="https://github.com/sturq/nfs-most-wanted-u-ultrawide">NFS MW U Ultrawide</a></li>
-      </ul>
+    <section class="about editorial" id="about" aria-label="About">
+      <p class="frame">sturq builds open-source camera apps, game patches and small tools. The work ranges from recreating the look of older camcorders on Android to making existing software a little better to use.</p>
     </section>
 
-    <section class="archive" aria-labelledby="archive-title">
+    <figure class="photo frame photo-square">
+      <img src="/assets/img/marble.jpg" width="1920" height="1088" alt="A marble bust in stark black and white" loading="lazy" decoding="async">
+    </figure>
+
+    <figure class="photo frame photo-near-square">
+      <img src="/assets/img/rain.jpg" width="1920" height="1088" alt="Streetlights blurred behind a rain-streaked window" loading="lazy" decoding="async">
+    </figure>
+
+    <figure class="photo frame photo-wide">
       <img src="/assets/img/hero.jpg" width="1920" height="1088" alt="Indicator lights glowing in a dark equipment rack" loading="lazy" decoding="async">
-      <div class="archive-copy">
-        <h2 id="archive-title">Project<br>index</h2>
-        <a class="text-link" href="/projects/">Browse all projects <span aria-hidden="true">↗</span></a>
-        <a class="text-link" href="/projects/#patches">Merged upstream <span aria-hidden="true">↗</span></a>
-      </div>
-    </section>
+    </figure>
   </main>
 
-  <footer class="site-footer frame">
-    <span class="eyebrow">sturq / open source</span>
-    <a class="text-link" href="https://github.com/sturq">GitHub <span aria-hidden="true">↗</span></a>
+  <footer class="contact editorial" id="contact">
+    <div class="contact-inner">
+      <p class="contact-tagline">software &amp; experiments • open source</p>
+      <a href="https://github.com/sturq">GitHub</a>
+    </div>
+    <p class="contact-note frame">sturq • <a href="https://gitlab.com/Sturq">GitLab</a></p>
   </footer>
+  <script>
+    document.getElementById('site-menu').addEventListener('click', event => {
+      if (event.target.closest('a')) event.currentTarget.hidePopover();
+    });
+  </script>
 </body>
 </html>
