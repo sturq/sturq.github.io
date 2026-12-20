@@ -4,40 +4,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Projects · sturq</title>
-<meta name="theme-color" content="#141414">
+<meta name="theme-color" content="#071439">
 <meta name="description" content="sturq · projects on GitHub and pull requests merged upstream">
-<link rel="stylesheet" href="/editorial.css">
-<style>
-  .projects { padding-bottom: 2rem; }
-  .projects h1 { margin: .75rem 0 .4rem; font-size: 1.75rem; line-height: 1.2; font-weight: 600; }
-  .projects .jump { margin: 0; color: var(--muted); }
-  .projects #patches { margin-top: 2rem; border-top: 1px solid var(--rule); }
-  .projects h2 { margin: 1.5rem 0 1rem; font-size: 1.25rem; line-height: 1.3; font-weight: 600; }
-  .projects h3 { margin: 1.5rem 0 .4rem; font-size: 1rem; font-weight: 600; color: var(--muted); }
-  .projects ul { margin: 0; padding: 0; list-style: none; }
-  .projects li { margin: 0 0 .5rem; line-height: 1.5; }
-  .projects li .d { display: block; color: var(--muted); overflow-wrap: anywhere; }
-  @media (min-width: 40rem) {
-    .projects li { display: grid; grid-template-columns: 11.5rem 1fr; gap: 0 1.5rem; }
-  }
-  .pj-prs { margin: 0; }
-  .pj-prs .card { display: block; margin: 0 0 1.25rem; color: inherit; text-decoration: none; overflow-wrap: anywhere; }
-  .pj-prs .label, .pj-prs .desc { color: var(--muted); }
-  .pj-prs .label { font-size: .875rem; }
-  .pj-prs .title { text-decoration: underline; }
-  .pj-prs .card:hover .title, .pj-prs .card:focus-visible .title { color: var(--accent); }
-  .pj-prs .desc { margin-top: .15rem; }
-  .pj-prs .arrow { display: none; }
-</style>
+<link rel="stylesheet" href="/chromefield.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
-<header class="shell site-header"><a class="site-name" href="/">sturq</a></header>
+<header class="shell masthead">
+  <a class="signal" href="/" aria-label="sturq, home"><span aria-hidden="true">✦</span> STURQ<span class="dot">.</span></a>
+  <a class="back micro" href="/">Back to home <span aria-hidden="true">↗</span></a>
+</header>
 
 <main id="main" class="shell projects" tabindex="-1">
-  <h1>Projects</h1>
-  <p class="jump"><a href="#patches">Merged pull requests</a></p>
+  <div class="directory-cover">
+    <p class="micro catalog"><span aria-hidden="true"></span> STQ / 002</p>
+    <h1>Projects<span>.</span></h1>
+    <a class="launch" href="#patches">Merged pull requests <span aria-hidden="true">↓</span></a>
+  </div>
+  <div class="directory">
 
   <section id="repo-work" aria-labelledby="repo-h">
     <h2 id="repo-h">Repositories</h2>
@@ -124,6 +109,7 @@
   <!-- contributions:end -->
   </div>
   </section>
+  </div>
 </main>
 
 </body>
