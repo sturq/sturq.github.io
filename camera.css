@@ -23,7 +23,9 @@ body { isolation: isolate; background: #fbfbfc; }
   transform: translate3d(calc(var(--scroll)*var(--track) - var(--x)*27px), calc(45px*var(--sweep) - 13px*var(--y)), calc(var(--dolly)*var(--sweep) - 65px*var(--scroll)))
     rotateX(calc(var(--sweep)*-7deg + var(--y)*3deg)) rotateY(calc(var(--scroll)*-24deg - var(--x)*4deg));
 }
-.space img { position: absolute; display: block; height: auto; }
+.space img, .space canvas { position: absolute; display: block; height: auto; }
+/* sculptures.js puts a live mesh in a canvas beside each still; both share the rules below. */
+canvas.near { filter: blur(.36vw); }  /* closer than the focal plane */
 .camera picture { display: contents; }  /* a box here would flatten the 3D rig */
 /* Far to near. Everything but the wire globe is ray traced by scripts/chrome-landscape.cpp. */
 .valley {
@@ -87,6 +89,7 @@ body { isolation: isolate; background: #fbfbfc; }
   .bloom { left: 38%; bottom: 8%; width: 82vw; }
   .blob { left: 88%; bottom: 22%; width: 48vw; }
   .near { left: 72%; bottom: -13%; width: 58vw; transform: translateZ(110px); }
+  canvas.near { filter: blur(.8vw); }
 }
 @media (prefers-reduced-motion: reduce) { .camera { transform: none; } .sharp { opacity: 1; } .soft { opacity: 0; } }
 
