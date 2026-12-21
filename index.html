@@ -6,18 +6,25 @@
   <meta name="theme-color" content="#fafafa">
   <meta name="description" content="sturq: Android camera apps, game patches, and small tools.">
   <title>sturq</title>
-  <link rel="stylesheet" href="/camera.css">
+  <link rel="stylesheet" href="/camera.css?v=2">
 <script defer src="/camera.js"></script>
 </head>
 <body class="home">
   <div class="space" aria-hidden="true">
     <div class="camera">
-      <img class="horizon" src="/assets/img/depth-field.svg" alt="">
-      <img class="satellite" src="/assets/img/silver-orbit.svg" alt="">
-      <img class="spindle" src="/assets/img/silver-study.svg" alt="">
-      <img class="facets" src="/assets/img/depth-facets.svg" alt="">
-      <img class="foreground" src="/assets/img/silver-foreground.svg" alt="" fetchpriority="high">
+      <picture><source media="(max-aspect-ratio: 1/1)" srcset="/assets/img/scene/valley-tall.webp" width="1280" height="1600"><img class="valley" src="/assets/img/scene/valley.webp" width="2560" height="1440" alt="" fetchpriority="high"></picture>
       <div class="floor"></div>
+      <img class="rings" src="/assets/img/scene/rings.webp" width="900" height="900" alt="">
+      <img class="satellite" src="/assets/img/scene/globe.svg" alt="">
+      <img class="totem" src="/assets/img/scene/totem.webp" width="720" height="1200" alt="">
+      <img class="thorn" src="/assets/img/scene/thorn.webp" width="900" height="900" alt="">
+      <img class="bloom" src="/assets/img/scene/bloom.webp" width="1100" height="720" alt="">
+      <img class="blob" src="/assets/img/scene/blob.webp" width="900" height="900" alt="">
+      <div class="foreground">
+        <img class="sharp" src="/assets/img/scene/loop.webp" width="1400" height="1178" alt="">
+        <img class="soft" src="/assets/img/scene/loop-soft.webp" width="520" height="438" alt="">
+      </div>
+      <img class="near" src="/assets/img/scene/near.webp" width="560" height="560" alt="">
     </div>
   </div>
   <a class="skip-link" href="#main">Skip to content</a>
