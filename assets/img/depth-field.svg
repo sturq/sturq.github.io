@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+<defs>
+  <linearGradient id="mist" x2="0" y2="1"><stop stop-color="#b5bfca" stop-opacity=".75"/><stop offset="1" stop-color="#eef0f3" stop-opacity="0"/></linearGradient>
+  <linearGradient id="grid" x2="0" y2="1"><stop stop-color="#8d9bac" stop-opacity="0"/><stop offset=".59" stop-color="#8d9bac" stop-opacity=".58"/><stop offset="1" stop-color="#8d9bac" stop-opacity=".30"/></linearGradient>
+  <linearGradient id="slope" x2="0" y2="1"><stop stop-color="#a2aebc"/><stop offset="1" stop-color="#e8ecf1" stop-opacity=".04"/></linearGradient>
+  <clipPath id="viewport"><path d="M0 0h1600v1000H0z"/></clipPath>
+</defs>
+<g clip-path="url(#viewport)">
+<path fill="url(#mist)" d="M0 632l122-32 48-40 57 29 123-76 25 31 104 26 101-26 80 37 96-53 118 36 57-30 139 35 81-53 88 16 101-47 61 39 65-10 34 29v166H0z"/>
+<path fill="url(#slope)" opacity=".61" d="m155 660 195-147-16 84 78-40 55 107zm405-10 20-106 79 60 97-76-11 92 131 92zm574 38 117-140 90-14-26 69 85-118 64 77 136-9v154z"/>
+<path fill="none" stroke="url(#grid)" stroke-width="1" d="M516 643-1530 1000M572 643-1200 1000M620 643-940 1000M674 643-685 1000M712 643-438 1000M750 643-186 1000M780 643 62 1000M809 643 310 1000M840 643 561 1000M863 643 811 1000M880 643 1060 1000M905 643 1309 1000M926 643 1558 1000M948 643 1805 1000M972 643 2050 1000M999 643 2300 1000M1024 643 2550 1000M0 661h1600M0 675h1600M0 695h1600M0 724h1600M0 766h1600M0 822h1600M0 897h1600M0 994h1600"/>
+</g></svg>

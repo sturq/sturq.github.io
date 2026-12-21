@@ -1,0 +1,88 @@
+@import url('/silver.css');
+
+/* The room stays fixed. Only the scene's individual planes move. */
+body { isolation: isolate; background: #fbfbfc; }
+.space {
+  --x: 0; --y: 0; --scroll: 0;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  overflow: clip;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 9% 76%, #d9e0e9, #f8f9fb 46%, #fff 77%);
+}
+.space img { position: absolute; display: block; height: auto; }
+.horizon {
+  left: -9%; bottom: -3vh; width: 118%; min-width: 930px;
+  transform: translate3d(calc(var(--x)*-9px), calc(var(--y)*-6px + var(--scroll)*14px), 0);
+}
+.satellite {
+  left: clamp(24%, 37vw, 41%); bottom: 40%; width: clamp(130px, 26vw, 425px); opacity: .63;
+  transform: translate3d(calc(var(--x)*-25px), calc(var(--y)*-17px - var(--scroll)*38px), 0);
+}
+.spindle {
+  left: 11%; bottom: 59%; width: clamp(63px, 12vw, 182px); opacity: .61;
+  transform: translate3d(calc(var(--x)*-34px), calc(var(--y)*-23px - var(--scroll)*54px), 0);
+}
+.foreground {
+  width: clamp(400px, 69vw, 1150px); left: clamp(-210px, -14vw, -82px); bottom: clamp(-242px, -14vw, -80px);
+  transform-origin: 43% 55%;
+  transform: perspective(900px) translate3d(calc(var(--x)*-54px), calc(var(--y)*-36px - var(--scroll)*61px), 0) rotateX(calc(var(--y)*-9deg)) rotateY(calc(var(--x)*12deg)) rotateZ(-11deg);
+}
+.masthead { border-color: #b6becb60; }
+.home .masthead, .home main { max-width: none; }
+.home .arrival { min-height: calc(100svh - 172px); display: grid; grid-template-columns: minmax(0,1.08fr) minmax(0,.92fr); }
+.home .intro { grid-column: 2; padding: 0 0 9vh; }
+.home .index { border: 0; justify-content: flex-end; margin: 0 0 1rem; }
+.home .index nav { padding-right: .25rem; }
+.directory-cover { display: block; min-height: auto; padding: clamp(2.4rem, 11svh, 8rem) 0 1.55rem; }
+.project-page .projects { width: min(58rem, calc(67% - 3rem)); margin: 0 2.5rem 0 auto; }
+.project-page .directory { gap: clamp(1.3rem, 4vw, 3.5rem); }
+.project-page .directory > section { background: #fcfcfdde; border-top: 1px solid var(--line); padding: 1rem .75rem; }
+.project-page .space { opacity: .76; }
+@media (max-width: 850px) {
+  .project-page .projects { width: calc(100% - 40px); margin-inline: auto; }
+  .project-page .space { opacity: .48; }
+  .project-page .directory > section { background: #fcfcfdec; }
+}
+@media (max-width: 650px) {
+  .home .arrival { min-height: 0; grid-template-columns: 1fr; }
+  .home .intro { grid-column: 1; padding: clamp(2.5rem, 11svh, 5rem) 0 0; margin-left: clamp(0px, 16vw, 95px); }
+  .home .index { min-height: 48px; margin: 0; }
+  .home .index nav { gap: .75rem; }
+  .home .index nav a { min-height: 44px; }
+  .foreground { width: clamp(370px, 108vw, 680px); left: -21vw; bottom: -12svh; }
+  .horizon { left: -56%; }
+  .satellite { left: 54%; bottom: 28%; }
+  .spindle { left: -1.5%; bottom: 38%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .space img { transform: none; }
+  .space .foreground { transform: rotate(-11deg); }
+}
+
+.facets {
+  left: 36%; bottom: 12%; width: clamp(150px, 30vw, 460px); opacity: .73;
+  transform: translate3d(calc(var(--x)*-41px), calc(var(--y)*-30px - var(--scroll)*48px), 0);
+}
+@media (max-width: 650px) {
+  .facets { left: 61%; bottom: 6%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .space .foreground { animation: float-chrome 9s ease-in-out infinite alternate; }
+  .space .satellite { animation: drift-orbit 17s ease-in-out infinite alternate; }
+  .space .spindle { animation: rise-spindle 12s ease-in-out -4s infinite alternate; }
+  .space .facets { animation: drift-facets 14s ease-in-out -2s infinite alternate; }
+  .horizon { animation: breathing-light 15s ease-in-out infinite alternate; }
+  .home .intro, .directory-cover { animation: arrive .65s ease-out both; }
+  a span { transition: translate .24s ease; }
+  a:hover span, a:focus-visible span { translate: 2px -2px; }
+  @keyframes float-chrome { from { translate: 0 0; rotate: -1deg; } to { translate: 0 -19px; rotate: 2deg; } }
+  @keyframes drift-orbit { from { translate: -10px 0; rotate: -6deg; } to { translate: 11px -21px; rotate: 5deg; } }
+  @keyframes rise-spindle { from { translate: 0 8px; rotate: 4deg; } to { translate: -7px -19px; rotate: -3deg; } }
+  @keyframes drift-facets { from { translate: -12px 0; rotate: -3deg; } to { translate: 12px -18px; rotate: 2deg; } }
+  @keyframes breathing-light { from { opacity: .69; } to { opacity: 1; } }
+  @keyframes arrive { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
+}
+@media (prefers-reduced-motion: reduce) { .space .facets { transform: none; } }
