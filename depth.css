@@ -86,3 +86,16 @@ body { isolation: isolate; background: #fbfbfc; }
   @keyframes arrive { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
 }
 @media (prefers-reduced-motion: reduce) { .space .facets { transform: none; } }
+
+.home .arrival { min-height: calc(100svh - clamp(58px, 9.5vh, 99px)); }
+.scroll-cue { display: flex; align-items: center; gap: .55rem; width: fit-content; min-height: 44px; margin-top: .8rem; color: var(--soft); font: .78rem var(--mono); text-decoration: none; }
+.home-chapter { display: grid; align-items: center; min-height: 77svh; border-top: 1px solid #b6becb60; }
+.chapter-content { margin: 0 0 0 54%; padding: 1.25rem clamp(0px, 4vw, 4rem) 1.5rem 0; }
+.chapter-content h2 { margin: .17em 0; font-size: clamp(2.4rem, 5.2vw, 5rem); line-height: .96; letter-spacing: -.075em; }
+.chapter-content ul { list-style: none; margin: 1.2rem 0 0; padding: 0; }
+.chapter-content li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .8rem; border-top: 1px solid var(--line); padding: .5rem 0; }
+.chapter-content li > span { color: var(--soft); font-size: .88rem; }
+@media (max-width: 650px) {
+  .home .arrival { align-items: start; }
+  .chapter-content { margin-left: clamp(0px, 16vw, 95px); background: linear-gradient(90deg, #fbfbfce8, #fbfbfcf9); border-radius: 2px; padding: 1rem; }
+}

@@ -12,7 +12,10 @@ function paint() {
   y += (nextY - y) * .17;
   space.style.setProperty('--x', x.toFixed(3));
   space.style.setProperty('--y', y.toFixed(3));
-  space.style.setProperty('--scroll', Math.min(1, Math.max(0, scrollY / (innerHeight * 1.5))).toFixed(3));
+  const travel = document.body.classList.contains('home')
+    ? document.documentElement.scrollHeight - innerHeight
+    : innerHeight * 1.5;
+  space.style.setProperty('--scroll', Math.min(1, Math.max(0, scrollY / Math.max(1, travel))).toFixed(3));
   if (Math.abs(nextX - x) + Math.abs(nextY - y) > .003) queue();
 }
 addEventListener('pointermove', e => {
