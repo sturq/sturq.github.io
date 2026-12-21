@@ -99,3 +99,9 @@ body { isolation: isolate; background: #fbfbfc; }
   .home .arrival { align-items: start; }
   .chapter-content { margin-left: clamp(0px, 16vw, 95px); background: linear-gradient(90deg, #fbfbfce8, #fbfbfcf9); border-radius: 2px; padding: 1rem; }
 }
+
+#wordmark .cursor { color: currentColor; margin-left: .045em; }
+@media (prefers-reduced-motion: no-preference) {
+  #wordmark .cursor { animation: cursor-blink 1.15s step-end infinite; }
+  @keyframes cursor-blink { 50% { opacity: 0; } }
+}
