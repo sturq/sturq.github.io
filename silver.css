@@ -1,0 +1,69 @@
+@font-face {
+  font-family: Archivo;
+  src: url('/assets/fonts/Archivo-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --paper: #fafafa;
+  --ink: #17181a;
+  --soft: #505661;
+  --line: #d3d6dc;
+  --mono: ui-monospace, 'Courier New', monospace;
+  font: 1rem/1.5 Archivo, system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); }
+a { color: inherit; text-underline-offset: .25em; }
+a:hover { color: #485e77; }
+:focus-visible { outline: 2px solid #485e77; outline-offset: 4px; }
+[id] { scroll-margin-block-start: 1rem; }
+.shell { width: min(78rem, calc(100% - 40px)); margin-inline: auto; }
+.skip-link { position: absolute; z-index: 3; inset: 8px auto auto 8px; padding: 8px 12px; color: white; background: var(--ink); }
+.skip-link:not(:focus) { clip-path: inset(50%); }
+.skip-link:hover { color: white; }
+.masthead, .index, figcaption { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.masthead { min-height: clamp(58px, 9.5vh, 99px); border-bottom: 1px solid var(--line); }
+.name { display: inline-flex; gap: .55em; align-items: center; min-height: 44px; font-size: 1.03rem; font-weight: 700; text-decoration: none; }
+.name svg { width: 23px; height: 23px; }
+.masthead nav a, .back, .index nav a, .text-action { display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; }
+.masthead nav a, .back, .index nav a { font-size: .91rem; text-decoration: none; }
+.masthead a:hover, .index a:hover { text-decoration: underline; }
+.arrival { display: grid; align-items: center; position: relative; }
+.intro { position: relative; z-index: 1; padding-top: clamp(2.4rem, 8vw, 5rem); }
+h1 { margin: 0; font-size: clamp(3.55rem, 18vw, 10.4rem); line-height: .87; letter-spacing: -.09em; font-weight: 820; }
+h1 span { color: #737d8c; }
+.intro p { margin: 1.25rem 0 .45rem; color: var(--soft); font-size: clamp(1.05rem, 2.45vw, 1.41rem); line-height: 1.32; }
+.text-action { text-decoration: none; border-bottom: 1px solid currentColor; width: fit-content; gap: 1.05rem; }
+.hero { position: relative; min-width: 0; margin: -1.6rem -.75rem 0; }
+.hero img { display: block; width: 100%; height: auto; }
+.micro { font: 400 .67rem/1.45 var(--mono); letter-spacing: .075em; color: var(--soft); }
+figcaption { margin: -.25rem .75rem 0; position: relative; }
+.index { border-top: 1px solid var(--line); min-height: 68px; margin: 1.7rem 0 1.2rem; }
+.index img { width: clamp(100px, 19vw, 175px); height: auto; }
+.index nav { display: flex; flex-wrap: wrap; column-gap: 1.2rem; }
+.directory-cover { display: grid; align-items: center; grid-template-columns: minmax(0, 1fr) minmax(0, .35fr); gap: .25rem; min-height: clamp(8.7rem, 30vw, 19rem); padding-block: 1.5rem; border-bottom: 1px solid var(--line); }
+.directory-cover h1 { font-size: clamp(2.38rem, 11vw, 7.85rem); }
+.directory-cover img { width: 100%; height: auto; max-height: 210px; }
+.directory-cover .text-action { margin-top: .65rem; font-size: .88rem; }
+.directory { display: grid; gap: 2.4rem; margin: 1.9rem 0 3rem; }
+.directory > section { min-width: 0; }
+.directory h2 { margin: 0 0 .9rem; font-size: clamp(1.35rem, 3vw, 1.8rem); line-height: 1.2; }
+.directory h3 { margin: 1.4rem 0 .31rem; color: var(--soft); font: 600 .74rem/1.35 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.directory ul { margin: 0; padding: 0; list-style: none; }
+.directory li { padding: .58rem 0; border-top: 1px solid var(--line); line-height: 1.4; overflow-wrap: anywhere; }
+.directory li .d, .pj-prs .desc { display: block; color: var(--soft); font-size: .94rem; }
+.pj-prs .card { position: relative; display: block; padding: .81rem 1.4rem .81rem 0; border-top: 1px solid var(--line); text-decoration: none; overflow-wrap: anywhere; }
+.pj-prs .title { margin: .22rem 0; font-weight: 680; }
+.pj-prs .label { color: var(--soft); font: 600 .68rem/1.5 var(--mono); }
+.pj-prs .arrow { position: absolute; top: .7rem; right: 0; color: var(--soft); }
+@media (min-width: 650px) {
+  .shell { width: min(78rem, calc(100% - 80px)); }
+  .arrival { grid-template-columns: minmax(0,.57fr) minmax(0,1fr); min-height: min(720px, 75vh); }
+  .intro { padding: 0 0 3.2rem clamp(0px, 1.5vw, 24px); }
+  .hero { margin: 0 -12px 0 -4vw; }
+  figcaption { margin: -1.2rem .75rem 0 4vw; }
+  .arrival h1 { font-size: clamp(4.5rem, 11.6vw, 10.4rem); }
+  .directory { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 6vw, 5.5rem); }
+}
